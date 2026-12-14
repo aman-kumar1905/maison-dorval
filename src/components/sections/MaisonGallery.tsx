@@ -34,10 +34,10 @@ export default function MaisonGallery() {
     <section className="py-24 sm:py-32 bg-[#09090d] border-t border-[#c5a059]/15 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Chronicles & Social Curation"
-          title="Moments from the"
-          italicWord="Maison Gazette"
-          subtitle="A behind-the-scenes gaze into our Parisian workshops, red carpet creations, and the private lives of our high jewellery pieces."
+          eyebrow="Private Salons & Gazette"
+          title="Inside the"
+          italicWord="Parisian Salons"
+          subtitle="A private glimpse into our Place Vendôme ateliers, bespoke bridal commissions, and rare vault acquisitions."
         />
 
         {/* Gallery Mosaic Grid */}
@@ -45,19 +45,21 @@ export default function MaisonGallery() {
           {INSTAGRAM_POSTS.map((post, idx) => (
             <motion.div
               key={post.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
               className="group relative aspect-square bg-[#111116] border border-white/5 overflow-hidden"
             >
               <Image
                 src={post.image}
                 alt={post.caption}
                 fill
+                quality={90}
                 sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 16vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-110 brightness-[0.78]"
+                className="object-cover transition-transform duration-700 group-hover:scale-110 brightness-[0.82] contrast-[1.06]"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
 
               {/* Hover Dark Overlay with Details */}
               <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex flex-col justify-between text-left">

@@ -213,7 +213,7 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
             <div className="pt-4 flex items-center justify-between text-[11px] tracking-[0.16em] uppercase font-sans">
               <span className="text-[#8e8a7f]">Atelier Paris • 1894</span>
               <Link
-                href="/#collections"
+                href="/#featured"
                 onClick={onClose}
                 className="text-[#c5a059] hover:text-[#f4e8cb] transition-colors flex items-center gap-1"
               >

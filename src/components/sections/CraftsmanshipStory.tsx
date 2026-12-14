@@ -68,20 +68,21 @@ export default function CraftsmanshipStory() {
         {/* Dual Imagery Atelier Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-20">
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-6 relative aspect-[4/3] sm:aspect-[16/11] bg-[#121218] border border-[#c5a059]/25 overflow-hidden"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 relative aspect-[4/3] bg-[#121218] border border-[#c5a059]/25 overflow-hidden"
           >
             <Image
-              src="/images/editorial/gem-setting-atelier.jpg"
-              alt="Master Jeweller precision gem-setting at workbench"
+              src="/images/studio/atelier-craftsmanship.jpg"
+              alt="Master Jeweller precision gem-setting at Place Vendôme workbench"
               fill
+              quality={92}
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover brightness-[0.75] contrast-[1.08] hover:scale-105 transition-transform duration-1000"
+              className="object-cover brightness-[0.82] contrast-[1.06] hover:scale-105 transition-transform duration-1000"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#08080b] via-black/20 to-black/25" />
             <div className="absolute bottom-6 left-6 right-6">
               <span className="text-[10px] tracking-[0.25em] font-sans text-[#c5a059] uppercase block mb-1">
                 Atelier Place Vendôme

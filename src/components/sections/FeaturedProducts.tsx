@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { PRODUCTS } from '@/data/jewelleryData';
 import SectionHeader from '../common/SectionHeader';
 import { useShop } from '@/context/ShopContext';
-import { Heart, Eye, ShoppingBag } from 'lucide-react';
+import { Heart, Eye, Calendar } from 'lucide-react';
 import LuxuryButton from '../common/LuxuryButton';
 
 const FILTER_TABS = [
@@ -20,7 +20,7 @@ const FILTER_TABS = [
 
 export default function FeaturedProducts() {
   const [activeTab, setActiveTab] = useState('all');
-  const { openQuickView, addToCart, toggleWishlist, isWishlisted, formatPrice } = useShop();
+  const { openQuickView, openVIPModal, toggleWishlist, isWishlisted, formatPrice } = useShop();
 
   const filteredProducts = useMemo(() => {
     if (activeTab === 'all') return PRODUCTS;
@@ -31,10 +31,10 @@ export default function FeaturedProducts() {
     <section id="featured" className="py-24 sm:py-32 bg-[#070709] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Masterpiece Creations"
-          title="Exceptional"
-          italicWord="High Jewellery"
-          subtitle="Individually hallmarked and registered in the Maison archives. Every stone is hand-selected on Place Vendôme for exceptional clarity and fire."
+          eyebrow="High Jewelry Creations"
+          title="Sovereign"
+          italicWord="Haute Joaillerie"
+          subtitle="Individually hallmarked and registered in the Maison archives. Inspect each piece in detail or reserve a private Place Vendôme salon viewing."
         />
 
         {/* Filter Navigation Tabs */}
@@ -75,34 +75,36 @@ export default function FeaturedProducts() {
                 <motion.div
                   key={product.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.96 }}
+                  initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.4 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="group relative bg-[#0b0b0f] border border-[#c5a059]/15 flex flex-col justify-between hover:border-[#c5a059]/40 transition-colors duration-500"
                 >
-                  {/* Top Badges & Wishlist */}
-                  <div className="relative aspect-[4/5] w-full bg-[#111116] overflow-hidden">
+                  {/* Macro Studio Image Frame */}
+                  <div className="relative aspect-[3/4] w-full bg-[#09090d] overflow-hidden">
                     {/* Primary Image */}
                     <Image
                       src={product.primaryImage}
                       alt={product.name}
                       fill
+                      quality={92}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover transition-opacity duration-700 ease-in-out group-hover:opacity-0"
                     />
 
-                    {/* Secondary Worn / Macro Image on Hover */}
+                    {/* Secondary Macro Image on Hover */}
                     <Image
                       src={product.secondaryImage}
                       alt={`${product.name} detail`}
                       fill
+                      quality={92}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 group-hover:scale-105"
                     />
 
-                    {/* Subtle Dark Vignette */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
+                    {/* Subtle Velvet Vignette */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/85 via-transparent to-black/25 pointer-events-none" />
 
                     {/* Corner Tag */}
                     <div className="absolute top-3 left-3 z-10 flex flex-col gap-1">
@@ -136,22 +138,23 @@ export default function FeaturedProducts() {
                       />
                     </button>
 
-                    {/* Hover Quick Action Overlay */}
+                    {/* Hover Showroom Action Overlay */}
                     <div className="absolute inset-x-3 bottom-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex gap-2">
                       <button
                         onClick={() => openQuickView(product)}
-                        className="flex-1 py-2.5 bg-black/80 backdrop-blur-md border border-[#c5a059]/40 hover:border-[#c5a059] text-[#faf7f2] hover:text-[#c5a059] text-[10px] tracking-[0.2em] uppercase font-sans flex items-center justify-center gap-1.5 transition-colors"
+                        className="flex-1 py-2.5 bg-black/85 backdrop-blur-md border border-[#c5a059]/45 hover:border-[#c5a059] text-[#faf7f2] hover:text-[#c5a059] text-[10px] tracking-[0.2em] uppercase font-sans flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Inspect</span>
                       </button>
 
                       <button
-                        onClick={() => addToCart(product)}
+                        onClick={() => openVIPModal(`Private Salon Viewing: ${product.name}`)}
                         className="p-2.5 bg-[#c5a059] text-[#070709] hover:bg-[#e5c378] transition-colors"
-                        aria-label="Add to cart"
+                        aria-label={`Book private viewing for ${product.name}`}
+                        title="Book Private Salon Viewing"
                       >
-                        <ShoppingBag className="w-3.5 h-3.5" />
+                        <Calendar className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -183,10 +186,10 @@ export default function FeaturedProducts() {
                       </span>
 
                       <button
-                        onClick={() => openQuickView(product)}
+                        onClick={() => openVIPModal(`Bespoke Commission Inquiry: ${product.name}`)}
                         className="text-[10px] tracking-[0.2em] uppercase font-sans text-[#c5a059] hover:text-[#faf7f2] transition-colors"
                       >
-                        Details
+                        Private Viewing
                       </button>
                     </div>
                   </div>

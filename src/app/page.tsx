@@ -2,7 +2,6 @@ import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/sections/Hero';
 import CategoryShowcase from '@/components/sections/CategoryShowcase';
-import SignatureCollections from '@/components/sections/SignatureCollections';
 import FeaturedProducts from '@/components/sections/FeaturedProducts';
 import BridalEditorial from '@/components/sections/BridalEditorial';
 import CraftsmanshipStory from '@/components/sections/CraftsmanshipStory';
@@ -13,37 +12,30 @@ import Footer from '@/components/layout/Footer';
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#070709] text-[#faf7f2] flex flex-col">
-      {/* 1. Elegant Announcement Bar */}
+      {/* Top Bar & Private Showroom Navigation */}
       <AnnouncementBar />
-
-      {/* 2. Premium Navigation with Logo and Category Menus */}
       <Navbar />
 
-      {/* 3. Cinematic Full-Screen Hero Section */}
+      {/* 1. Cinematic Full-Bleed Hero */}
       <Hero />
 
-      {/* 4. Shop by Category: Gold, Diamond, Silver, Bridal and Gemstone */}
+      {/* 2. Curated Universes */}
       <CategoryShowcase />
 
-      {/* 5. Signature Collections */}
-      <SignatureCollections />
-
-      {/* 6. Featured Jewellery Products */}
+      {/* 3. High Jewelry Creations */}
       <FeaturedProducts />
 
-      {/* 7. Full-Width Bridal Editorial Section */}
+      {/* 4. Bespoke Bridal & Solitaire Studio */}
       <BridalEditorial />
 
-      {/* 8. Craftsmanship and Brand Story */}
+      {/* 5. L'Atelier Savoir-Faire & Heritage */}
       <CraftsmanshipStory />
 
-      {/* 9. Curated Customer Testimonials */}
+      {/* 6. Collector Voices & Private Salons */}
       <Testimonials />
-
-      {/* 10. Instagram-Inspired Gallery */}
       <MaisonGallery />
 
-      {/* 11. Premium Multi-Column Footer */}
+      {/* 7. La Gazette Privée & Showroom Footer */}
       <Footer />
     </main>
   );

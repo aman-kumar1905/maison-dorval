@@ -11,6 +11,7 @@ import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import LuxuryButton from '@/components/common/LuxuryButton';
+import JewelleryLoupe from '@/components/ui/JewelleryLoupe';
 import {
   Heart,
   ShoppingBag,
@@ -156,16 +157,15 @@ export default function ProductDetailClient({ product, relatedProducts }: Props)
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.4 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="relative w-full h-full"
                 >
-                  <Image
+                  <JewelleryLoupe
                     src={activeImageUrl}
                     alt={product.name}
-                    fill
+                    zoom={2.5}
                     priority
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover"
+                    quality={95}
                   />
                 </motion.div>
               </AnimatePresence>
@@ -370,21 +370,21 @@ export default function ProductDetailClient({ product, relatedProducts }: Props)
               <LuxuryButton
                 variant="solid"
                 size="lg"
-                onClick={handleAcquire}
+                onClick={() => openVIPModal(`Viewing Reservation for ${product.name}`)}
                 className="w-full justify-center"
-                icon={added ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+                icon={<Calendar className="w-4 h-4" />}
               >
-                {added ? 'Creation Added to Bag' : 'Acquire Creation'}
+                Book Private Salon Viewing
               </LuxuryButton>
 
               <LuxuryButton
                 variant="secondary"
                 size="md"
-                onClick={() => openVIPModal(`Viewing Reservation for ${product.name}`)}
+                onClick={handleAcquire}
                 className="w-full justify-center"
-                icon={<Calendar className="w-3.5 h-3.5" />}
+                icon={added ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-3.5 h-3.5" />}
               >
-                Book Private Salon Viewing
+                {added ? 'Saved to Private Vault' : 'Reserve for Private Acquisition'}
               </LuxuryButton>
 
               <button
@@ -428,11 +428,12 @@ export default function ProductDetailClient({ product, relatedProducts }: Props)
                 key={rel.id}
                 className="group relative bg-[#0b0b0f] border border-[#c5a059]/15 hover:border-[#c5a059]/40 transition-colors duration-500 flex flex-col justify-between"
               >
-                <div className="relative aspect-[4/5] w-full bg-[#111116] overflow-hidden">
+                <div className="relative aspect-[3/4] w-full bg-[#09090d] overflow-hidden">
                   <Image
                     src={rel.primaryImage}
                     alt={rel.name}
                     fill
+                    quality={92}
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />

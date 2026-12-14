@@ -28,7 +28,7 @@ const LEFT_NAV_LINKS: NavLinkItem[] = [
 ];
 
 const RIGHT_NAV_LINKS: NavLinkItem[] = [
-  { label: 'Collections', href: '/#collections' },
+  { label: 'Creations', href: '/#featured' },
   { label: 'L’Atelier', href: '/#craftsmanship' },
 ];
 
@@ -37,7 +37,7 @@ const MOBILE_NAV_LINKS = [
   { label: 'Diamants Éternels', href: '/#categories' },
   { label: 'Argent & Platine', href: '/#categories' },
   { label: 'Bridal Couture', href: '/#bridal' },
-  { label: 'Collections Signatures', href: '/#collections' },
+  { label: 'High Jewelry Creations', href: '/#featured' },
   { label: 'L’Atelier Place Vendôme', href: '/#craftsmanship' },
 ];
 
@@ -182,32 +182,32 @@ export default function Navbar() {
                 ))}
               </nav>
 
-              {/* VIP Salon appointment link */}
+              {/* Primary Showroom CTA: Private Salon */}
               <button
                 onClick={() => openVIPModal('Private Salon Viewing')}
-                className="hidden 2xl:inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-[#c5a059] hover:text-[#f4e8cb] border border-[#c5a059]/30 hover:border-[#c5a059] px-2.5 py-1.5 rounded-none transition-all uppercase font-sans whitespace-nowrap shrink-0"
+                className="hidden lg:inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-[#f4e8cb] hover:text-[#070709] hover:bg-[#c5a059] border border-[#c5a059]/50 hover:border-[#c5a059] px-3.5 py-2 rounded-none transition-all duration-300 uppercase font-sans whitespace-nowrap shrink-0"
               >
-                <Sparkles className="w-2.5 h-2.5" />
+                <Sparkles className="w-2.5 h-2.5 text-[#c5a059] group-hover:text-[#070709]" />
                 <span>Private Salon</span>
               </button>
 
-              <div className="flex items-center gap-0.5 min-[360px]:gap-1 sm:gap-2 shrink-0">
+              <div className="flex items-center gap-0.5 min-[360px]:gap-1 sm:gap-1.5 shrink-0">
                 {/* Search button with min 44x44px touch target */}
                 <button
                   onClick={openSearch}
                   aria-label="Search creations"
                   className="text-[#d6d0c4] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
                 >
-                  <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                  <Search className="w-4 h-4 sm:w-[17px] sm:h-[17px]" />
                 </button>
 
                 {/* Wishlist button with min 44x44px touch target */}
                 <button
                   onClick={openWishlist}
-                  aria-label="Wishlist"
+                  aria-label="Saved Portfolio"
                   className="relative text-[#d6d0c4] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
                 >
-                  <Heart className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                  <Heart className="w-4 h-4 sm:w-[17px] sm:h-[17px]" />
                   {wishlist.length > 0 && (
                     <span className="absolute top-1.5 right-1.5 bg-[#c5a059] text-[#070709] text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center font-sans">
                       {wishlist.length}
@@ -215,27 +215,24 @@ export default function Navbar() {
                   )}
                 </button>
 
-                {/* Cart Drawer trigger with min 44x44px touch target */}
+                {/* Subtle Vault / Acquisition Bag trigger (de-emphasized for showroom UX) */}
                 <button
                   onClick={openCart}
-                  aria-label="View Shopping Bag"
-                  className="relative text-[#d6d0c4] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 group gap-1.5"
+                  aria-label="View Private Vault Bag"
+                  className="relative text-[#9a958b] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
                 >
                   <div className="relative">
-                    <ShoppingBag className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                    <ShoppingBag className="w-4 h-4" />
                     {cartCount > 0 && (
                       <motion.span
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        className="absolute -top-1.5 -right-1.5 bg-[#c5a059] text-[#070709] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center font-sans shadow-md"
+                        className="absolute -top-1.5 -right-1.5 bg-[#c5a059] text-[#070709] text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center font-sans shadow-md"
                       >
                         {cartCount}
                       </motion.span>
                     )}
                   </div>
-                  <span className="hidden xl:inline text-[11px] font-sans tracking-[0.16em] uppercase text-[#a39f93] group-hover:text-[#faf7f2] transition-colors">
-                    Bag
-                  </span>
                 </button>
               </div>
             </div>

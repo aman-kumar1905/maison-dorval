@@ -195,7 +195,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#collections" className="hover:text-[#f4e8cb] transition-colors">
+                <Link href="/#featured" className="hover:text-[#f4e8cb] transition-colors">
                   Historical Archives (1894)
                 </Link>
               </li>

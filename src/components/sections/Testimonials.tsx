@@ -26,9 +26,10 @@ export default function Testimonials() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
-          eyebrow="Private Commissions • Concept Showcase"
-          title="Sample Client Provenance"
-          subtitle="Conceptual reflections illustrating bespoke high-jewellery commissions crafted under Maison D’Orval atelier standards (Demo Archive)."
+          eyebrow="Collector Voices & Private Salons"
+          title="Patron"
+          italicWord="Provenance"
+          subtitle="Reflections from private collectors and international patrons who commissioned sovereign creations through our Place Vendôme salon."
         />
 
         {/* Testimonial Stage */}
@@ -41,7 +42,7 @@ export default function Testimonials() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-6"
             >
               <p className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#faf7f2] font-light leading-relaxed">
@@ -69,7 +70,7 @@ export default function Testimonials() {
           {/* Navigation Controls */}
           <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/5">
             <div className="text-[11px] font-sans text-[#706c64] tracking-widest uppercase">
-              Sample Archive {currentIndex + 1} of {TESTIMONIALS.length}
+              Maison Dossier {currentIndex + 1} of {TESTIMONIALS.length}
             </div>
 
             <div className="flex items-center gap-2">

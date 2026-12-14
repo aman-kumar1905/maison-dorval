@@ -89,7 +89,7 @@ export default function QuickViewModal() {
           <div className="grid grid-cols-1 md:grid-cols-2">
             {/* Left: Imagery with toggle */}
             <div className="relative bg-[#0d0d12] flex flex-col justify-between p-6">
-              <div className="relative aspect-square w-full overflow-hidden border border-white/5">
+              <div className="relative aspect-[3/4] w-full overflow-hidden border border-white/5 bg-[#09090d]">
                 <Image
                   src={
                     activeImage === 'primary'
@@ -98,6 +98,7 @@ export default function QuickViewModal() {
                   }
                   alt={quickViewProduct.name}
                   fill
+                  quality={92}
                   sizes="600px"
                   className="object-cover transition-all duration-700"
                 />
@@ -248,24 +249,24 @@ export default function QuickViewModal() {
                 <LuxuryButton
                   variant="solid"
                   size="md"
-                  onClick={handleAdd}
+                  onClick={() => {
+                    closeQuickView();
+                    openVIPModal(`Private Salon Viewing: ${quickViewProduct.name}`);
+                  }}
                   className="w-full"
-                  icon={added ? <Check className="w-4 h-4" /> : undefined}
                 >
-                  {added ? 'Added to Bag' : 'Add to High Jewellery Bag'}
+                  Request Private Salon Viewing
                 </LuxuryButton>
 
                 <div className="flex flex-col sm:flex-row gap-2">
                   <LuxuryButton
                     variant="secondary"
                     size="sm"
-                    onClick={() => {
-                      closeQuickView();
-                      openVIPModal(`Inquiry on ${quickViewProduct.name}`);
-                    }}
+                    onClick={handleAdd}
                     className="flex-1"
+                    icon={added ? <Check className="w-3.5 h-3.5" /> : undefined}
                   >
-                    Inquire with Salon
+                    {added ? 'Saved to Vault' : 'Reserve Creation'}
                   </LuxuryButton>
 
                   <Link
@@ -273,7 +274,7 @@ export default function QuickViewModal() {
                     onClick={closeQuickView}
                     className="flex-1 py-2 px-3 border border-white/15 hover:border-[#c5a059] text-[10px] tracking-[0.16em] uppercase font-sans text-[#faf7f2] hover:text-[#c5a059] flex items-center justify-center gap-1.5 transition-colors"
                   >
-                    <span>Full Portfolio</span>
+                    <span>Full Dossier</span>
                     <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>

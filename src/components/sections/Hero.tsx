@@ -7,7 +7,7 @@ import gsap from 'gsap';
 import { useShop } from '@/context/ShopContext';
 import { openLeadWidget } from '@/utils/widgetTrigger';
 import LuxuryButton from '../common/LuxuryButton';
-import { Sparkles, MessageSquare } from 'lucide-react';
+import { Sparkles, MessageSquare, ArrowRight } from 'lucide-react';
 
 export default function Hero() {
   const { openVIPModal } = useShop();
@@ -41,23 +41,24 @@ export default function Hero() {
     >
       {/* Background Cinematic Imagery with Ken-Burns scale */}
       <motion.div
-        initial={{ scale: 1.08 }}
+        initial={{ scale: 1.06 }}
         animate={{ scale: 1 }}
-        transition={{ duration: 3.5, ease: 'easeOut' }}
+        transition={{ duration: 2.8, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-0 z-0"
       >
         <Image
-          src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=90"
-          alt="Maison D'Orval High Jewellery"
+          src="/images/studio/hero-solstice-gold.jpg"
+          alt="Maison D'Orval Solstice 18K Gold and Diamond High Jewellery Collar"
           fill
           priority
+          quality={95}
           sizes="100vw"
-          className="object-cover object-center brightness-[0.42] contrast-[1.12]"
+          className="object-cover object-center brightness-[0.52] contrast-[1.08]"
         />
-        {/* Luxury Vignette & Radial Lighting Overlays */}
+        {/* Luxury Velvet Vignette & Radial Lighting Overlays */}
         <div className="absolute inset-0 bg-hero-vignette" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-transparent to-black/60" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#070709_95%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/35 to-black/65" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_24%,#070709_92%)]" />
       </motion.div>
 
       {/* Floating Maison Seal */}
@@ -77,7 +78,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="flex items-center gap-3 justify-center mb-6"
         >
           <span className="w-8 h-[1px] bg-[#c5a059]/60" />
@@ -102,7 +103,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.6 }}
+          transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 sm:mt-8 text-sm sm:text-base md:text-lg text-[#d8d3c7] font-sans font-light max-w-2xl leading-relaxed tracking-wide"
         >
           One hundred and thirty years of French savoir-faire. Sculpted in responsibly sourced 18-karat gold and Type IIa diamonds, engineered to awaken with the movement of skin.
@@ -112,25 +113,27 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.8 }}
+          transition={{ duration: 0.9, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 w-full sm:w-auto"
         >
           <LuxuryButton
-            href="#collections"
             variant="solid"
             size="lg"
-            className="w-full sm:w-auto min-w-[220px]"
+            onClick={() => openLeadWidget(() => openVIPModal('Private AI Concierge'))}
+            className="w-full sm:w-auto min-w-[240px]"
+            icon={<MessageSquare className="w-3.5 h-3.5" />}
           >
-            Explore Solstice 2026
+            Consult Private AI Concierge
           </LuxuryButton>
 
           <LuxuryButton
+            href="#categories"
             variant="primary"
             size="lg"
-            onClick={() => openVIPModal('Private Atelier Viewing')}
             className="w-full sm:w-auto min-w-[220px]"
+            icon={<ArrowRight className="w-3.5 h-3.5" />}
           >
-            Book Private Atelier Viewing
+            Enter the Salon
           </LuxuryButton>
         </motion.div>
 
@@ -138,12 +141,12 @@ export default function Hero() {
           type="button"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 1.0 }}
-          onClick={() => openLeadWidget(() => openVIPModal('Private AI Concierge'))}
+          transition={{ duration: 0.9, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          onClick={() => openVIPModal('Private Atelier Viewing')}
           className="mt-5 inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase font-sans text-[#c5a059] hover:text-[#f4e8cb] transition-colors border-b border-[#c5a059]/30 hover:border-[#f4e8cb]/60 pb-1"
         >
-          <MessageSquare className="w-3.5 h-3.5" />
-          <span>Consult Private AI Concierge</span>
+          <Sparkles className="w-3 h-3" />
+          <span>Book Private Atelier Viewing</span>
         </motion.button>
       </div>
 

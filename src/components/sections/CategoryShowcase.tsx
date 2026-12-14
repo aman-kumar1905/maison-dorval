@@ -25,20 +25,21 @@ export default function CategoryShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           {/* Main Hero Category Tile (Haute Or / Solstice) - Spans 7 columns */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-7 relative group overflow-hidden bg-[#0d0d12] border border-[#c5a059]/20 min-h-[460px] sm:min-h-[580px] flex flex-col justify-end p-8 sm:p-12"
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 relative group overflow-hidden bg-[#0d0d12] border border-[#c5a059]/20 min-h-[420px] sm:min-h-[580px] flex flex-col justify-end p-6 sm:p-12"
           >
             <Image
               src={featuredCategory.image}
               alt={featuredCategory.title}
               fill
+              quality={92}
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105 brightness-[0.65] contrast-[1.08]"
+              className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105 brightness-[0.62] contrast-[1.08]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/45 to-black/20" />
             <div className="absolute inset-0 border border-transparent group-hover:border-[#c5a059]/40 transition-colors duration-500 pointer-events-none" />
 
             <div className="relative z-10">
@@ -81,20 +82,21 @@ export default function CategoryShowcase() {
             {otherCategories.map((cat, idx) => (
               <motion.div
                 key={cat.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: idx * 0.12 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.7, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="relative group overflow-hidden bg-[#0d0d12] border border-[#c5a059]/15 min-h-[260px] flex flex-col justify-end p-6 sm:p-8"
               >
                 <Image
                   src={cat.image}
                   alt={cat.title}
                   fill
+                  quality={92}
                   sizes="(max-width: 1024px) 50vw, 40vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-[0.55] contrast-[1.08]"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-[0.58] contrast-[1.08]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-black/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/55 to-black/25" />
                 <div className="absolute inset-0 border border-transparent group-hover:border-[#c5a059]/40 transition-colors duration-500 pointer-events-none" />
 
                 <div className="relative z-10 flex items-end justify-between">
