@@ -4,8 +4,9 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useShop } from '@/context/ShopContext';
+import { openLeadWidget } from '@/utils/widgetTrigger';
 import LuxuryButton from '../common/LuxuryButton';
-import { Sparkles, Diamond, HeartHandshake } from 'lucide-react';
+import { Sparkles, Diamond, HeartHandshake, MessageSquare } from 'lucide-react';
 
 const DIAMOND_CUTS = [
   {
@@ -215,6 +216,15 @@ export default function BridalEditorial() {
                 Explore Solitaire Bands
               </LuxuryButton>
             </div>
+
+            <button
+              type="button"
+              onClick={() => openLeadWidget(() => openVIPModal('Bespoke Bridal AI Concierge'))}
+              className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase font-sans text-[#c5a059] hover:text-[#f4e8cb] transition-colors border-b border-[#c5a059]/30 hover:border-[#f4e8cb]/60 pb-1"
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>Consult Bespoke AI Concierge</span>
+            </button>
           </motion.div>
         </div>
       </div>

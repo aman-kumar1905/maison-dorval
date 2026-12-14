@@ -3,21 +3,24 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useShop } from '@/context/ShopContext';
-import { X, Calendar, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
+import { openLeadWidget } from '@/utils/widgetTrigger';
+import { X, Calendar, MapPin, Sparkles, CheckCircle2, Loader2, AlertCircle, MessageSquare } from 'lucide-react';
 import LuxuryButton from '../common/LuxuryButton';
 
 const BOUTIQUES = [
-  'Place Vendôme Salon — Paris (Demo Concept)',
-  'Madison Avenue Maison — New York (Demo Concept)',
-  'Mayfair Viewing Suite — London (Demo Concept)',
-  'Ginza Exclusive Salon — Tokyo (Demo Concept)',
-  'Fashion Avenue Suite — Dubai (Demo Concept)',
+  'Place Vendôme Salon — Paris',
+  'Madison Avenue Maison — New York',
+  'Mayfair Viewing Suite — London',
+  'Ginza Exclusive Salon — Tokyo',
+  'Fashion Avenue Suite — Dubai',
 ];
 
 export default function VIPAppointmentModal() {
   const { isVIPModalOpen, closeVIPModal, vipSubject, saveAppointment } = useShop();
 
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmedRef, setConfirmedRef] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -31,26 +34,77 @@ export default function VIPAppointmentModal() {
 
   if (!isVIPModalOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ref = saveAppointment({
-      subject: vipSubject,
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    const payload = {
+      client_id: 'demo_jewellery',
+      source: 'maison-dorval-vip-modal',
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      subject: vipSubject || 'Private Salon Viewing',
       boutique: formData.boutique,
-      date: formData.date,
-      time: formData.time,
-      notes: formData.notes,
-    });
-    setConfirmedRef(ref);
-    setSubmitted(true);
+      preferred_date: formData.date,
+      preferred_time: formData.time,
+      notes: formData.notes.trim() || undefined,
+      message: [
+        `Subject: ${vipSubject || 'Private Salon Viewing'}`,
+        `Salon: ${formData.boutique}`,
+        `Preferred Schedule: ${formData.date} at ${formData.time}`,
+        formData.notes.trim() ? `Notes: ${formData.notes.trim()}` : null,
+      ]
+        .filter(Boolean)
+        .join(' | '),
+    };
+
+    try {
+      const response = await fetch('https://ai-lead-engine-backend.onrender.com/submit-lead', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Concierge service returned status ${response.status}`);
+      }
+
+      const ref = saveAppointment({
+        subject: vipSubject,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        boutique: formData.boutique,
+        date: formData.date,
+        time: formData.time,
+        notes: formData.notes,
+      });
+      setConfirmedRef(ref);
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        'Our private liaison server is momentarily unreachable. Please try again or consult our 24/7 AI Concierge below.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClose = () => {
     setSubmitted(false);
+    setSubmitError(null);
+    setIsSubmitting(false);
     setConfirmedRef(null);
     closeVIPModal();
+  };
+
+  const handleConsultAI = () => {
+    handleClose();
+    openLeadWidget();
   };
 
   return (
@@ -117,7 +171,7 @@ export default function VIPAppointmentModal() {
                   <span className="text-[#faf7f2]">{formData.date} at {formData.time}</span>
                 </div>
                 <div className="pt-2 border-t border-white/5 text-[10.5px] text-[#c5a059]">
-                  Demo Appointment Record — Saved locally to this browser session.
+                  Private Concierge Dossier — Registered with Maison D’Orval.
                 </div>
               </div>
 
@@ -160,7 +214,7 @@ export default function VIPAppointmentModal() {
                     <input
                       required
                       type="text"
-                      placeholder="e.g. Alexandra Dumas (Demo)"
+                      placeholder="e.g. Alexandra Dumas"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full bg-[#111116] border border-white/10 text-xs text-[#faf7f2] px-3 py-2.5 rounded-none focus:outline-none focus:border-[#c5a059] font-sans"
@@ -173,7 +227,7 @@ export default function VIPAppointmentModal() {
                     <input
                       required
                       type="tel"
-                      placeholder="+33 1 42 68 00 00"
+                      placeholder="+33 1 42 68 55 00"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full bg-[#111116] border border-white/10 text-xs text-[#faf7f2] px-3 py-2.5 rounded-none focus:outline-none focus:border-[#c5a059] font-sans"
@@ -188,7 +242,7 @@ export default function VIPAppointmentModal() {
                   <input
                     required
                     type="email"
-                    placeholder="liaison@domain.com"
+                    placeholder="patron@maison-dorval.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-[#111116] border border-white/10 text-xs text-[#faf7f2] px-3 py-2.5 rounded-none focus:outline-none focus:border-[#c5a059] font-sans"
@@ -256,14 +310,32 @@ export default function VIPAppointmentModal() {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="p-3 bg-red-950/40 border border-red-500/30 flex items-start gap-2 text-[11px] text-red-200 font-sans">
+                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
+
                 <LuxuryButton
                   type="submit"
                   variant="solid"
                   size="md"
+                  disabled={isSubmitting}
                   className="w-full mt-4"
+                  icon={isSubmitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : undefined}
                 >
-                  Request Confidential Appointment
+                  {isSubmitting ? 'Registering Confidential Request...' : 'Request Confidential Appointment'}
                 </LuxuryButton>
+
+                <button
+                  type="button"
+                  onClick={handleConsultAI}
+                  className="w-full py-2.5 px-4 border border-[#c5a059]/30 bg-white/[0.02] hover:bg-[#c5a059]/10 hover:border-[#c5a059] text-[#e5c378] text-[10.5px] tracking-[0.18em] uppercase font-sans transition-all flex items-center justify-center gap-2"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-[#c5a059]" />
+                  <span>Or Consult Our 24/7 AI Concierge Instantly</span>
+                </button>
 
                 <p className="text-[9.5px] text-center text-[#706c64] font-sans pt-1">
                   All consultations adhere strictly to high-jewellery confidentiality and privacy protocols.

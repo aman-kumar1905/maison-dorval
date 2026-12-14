@@ -19,7 +19,7 @@ export default function QuickViewModal() {
     quickViewProduct,
     closeQuickView,
     addToCart,
-    currencySymbol,
+    formatPrice,
     toggleWishlist,
     isWishlisted,
     openVIPModal,
@@ -165,8 +165,7 @@ export default function QuickViewModal() {
 
                 <div className="mt-4 flex items-baseline gap-3">
                   <span className="font-serif text-2xl text-gold-gradient">
-                    {currencySymbol}
-                    {quickViewProduct.price.toLocaleString()}
+                    {formatPrice(quickViewProduct.price)}
                   </span>
                   {quickViewProduct.caratWeight && (
                     <span className="text-xs text-[#a39f93] font-sans border-l border-white/15 pl-3">

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Product, MetalType } from '@/types/jewellery';
 import { useShop } from '@/context/ShopContext';
+import { openLeadWidget } from '@/utils/widgetTrigger';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -20,6 +21,7 @@ import {
   Eye,
   Calendar,
   Lock,
+  MessageSquare,
 } from 'lucide-react';
 
 interface Props {
@@ -62,7 +64,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Props)
     addToCart,
     toggleWishlist,
     isWishlisted,
-    currencySymbol,
+    formatPrice,
     openVIPModal,
     openQuickView,
   } = useShop();
@@ -247,8 +249,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Props)
 
               <div className="mt-4 flex items-baseline gap-3">
                 <span className="font-serif text-2xl sm:text-3xl text-[#f4e8cb]">
-                  {currencySymbol}
-                  {product.price.toLocaleString()}
+                  {formatPrice(product.price)}
                 </span>
                 <span className="text-[10px] tracking-[0.2em] uppercase font-sans text-[#7a766c]">
                   Import Duties & Armoured Courier Included
@@ -385,6 +386,15 @@ export default function ProductDetailClient({ product, relatedProducts }: Props)
               >
                 Book Private Salon Viewing
               </LuxuryButton>
+
+              <button
+                type="button"
+                onClick={() => openLeadWidget(() => openVIPModal(`AI Concierge Inquiry for ${product.name}`))}
+                className="w-full py-2.5 px-4 border border-[#c5a059]/30 bg-white/[0.02] hover:bg-[#c5a059]/10 hover:border-[#c5a059] text-[#e5c378] text-[10.5px] tracking-[0.2em] uppercase font-sans transition-all flex items-center justify-center gap-2"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-[#c5a059]" />
+                <span>Consult Private AI Concierge</span>
+              </button>
             </div>
 
             {/* White Glove Assurances */}
@@ -452,8 +462,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Props)
                   </div>
                   <div className="flex items-center justify-between pt-2 border-t border-white/5">
                     <span className="font-serif text-sm text-[#f4e8cb]">
-                      {currencySymbol}
-                      {rel.price.toLocaleString()}
+                      {formatPrice(rel.price)}
                     </span>
                     <Link
                       href={`/product/${rel.id}`}

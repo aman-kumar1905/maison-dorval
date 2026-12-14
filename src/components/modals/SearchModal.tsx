@@ -10,7 +10,7 @@ import { PRODUCTS } from '@/data/jewelleryData';
 const POPULAR_SEARCHES = ['Solitaire', 'Emerald', 'Gold Choker', 'Bridal', 'Platinum 950', 'Sapphire'];
 
 export default function SearchModal() {
-  const { isSearchOpen, closeSearch, openQuickView, currencySymbol } = useShop();
+  const { isSearchOpen, closeSearch, openQuickView, formatPrice } = useShop();
   const [query, setQuery] = useState('');
 
   const filteredProducts = useMemo(() => {
@@ -131,8 +131,7 @@ export default function SearchModal() {
 
                     <div className="flex items-center gap-3">
                       <span className="font-serif text-sm text-[#f4e8cb]">
-                        {currencySymbol}
-                        {product.price.toLocaleString()}
+                        {formatPrice(product.price)}
                       </span>
                       <ArrowRight className="w-4 h-4 text-[#8e8a7f] group-hover:text-[#c5a059] group-hover:translate-x-1 transition-all" />
                     </div>

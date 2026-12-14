@@ -16,7 +16,7 @@ export default function WishlistDrawer() {
     closeWishlist,
     moveToCart,
     toggleWishlist,
-    currencySymbol,
+    formatPrice,
     openQuickView,
   } = useShop();
 
@@ -133,8 +133,7 @@ export default function WishlistDrawer() {
                           {product.metal}
                         </p>
                         <p className="font-serif text-xs text-[#f4e8cb] mt-1">
-                          {currencySymbol}
-                          {product.price.toLocaleString()}
+                          {formatPrice(product.price)}
                         </p>
                       </div>
 
@@ -169,10 +168,9 @@ export default function WishlistDrawer() {
                     Total Portfolio Value
                   </span>
                   <span className="font-serif text-sm text-[#f4e8cb]">
-                    {currencySymbol}
-                    {wishlistedProducts
-                      .reduce((sum, p) => sum + p.price, 0)
-                      .toLocaleString()}
+                    {formatPrice(
+                      wishlistedProducts.reduce((sum, p) => sum + p.price, 0)
+                    )}
                   </span>
                 </div>
 

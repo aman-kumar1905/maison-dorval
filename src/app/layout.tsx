@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { ShopProvider } from '@/context/ShopContext';
 import SmoothScroll from '@/components/common/SmoothScroll';
@@ -52,6 +53,12 @@ export default function RootLayout({
             <CheckoutModal />
           </SmoothScroll>
         </ShopProvider>
+        <Script
+          src="https://ai-lead-engine-widget.vercel.app/widget.js"
+          strategy="afterInteractive"
+          data-api-url="https://ai-lead-engine-backend.onrender.com"
+          data-client-id="demo_jewellery"
+        />
       </body>
     </html>
   );

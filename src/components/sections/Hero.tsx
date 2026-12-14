@@ -5,8 +5,9 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { useShop } from '@/context/ShopContext';
+import { openLeadWidget } from '@/utils/widgetTrigger';
 import LuxuryButton from '../common/LuxuryButton';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, MessageSquare } from 'lucide-react';
 
 export default function Hero() {
   const { openVIPModal } = useShop();
@@ -132,6 +133,18 @@ export default function Hero() {
             Book Private Atelier Viewing
           </LuxuryButton>
         </motion.div>
+
+        <motion.button
+          type="button"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 1.0 }}
+          onClick={() => openLeadWidget(() => openVIPModal('Private AI Concierge'))}
+          className="mt-5 inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase font-sans text-[#c5a059] hover:text-[#f4e8cb] transition-colors border-b border-[#c5a059]/30 hover:border-[#f4e8cb]/60 pb-1"
+        >
+          <MessageSquare className="w-3.5 h-3.5" />
+          <span>Consult Private AI Concierge</span>
+        </motion.button>
       </div>
 
       {/* Bottom Coordinates & Scroll Indicator */}

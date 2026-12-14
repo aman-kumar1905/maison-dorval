@@ -62,11 +62,11 @@ export default function AnnouncementBar() {
           <div className="flex items-center gap-1 pl-2 border-l border-white/10">
             <Globe className="w-3 h-3 text-[#c5a059]/70 shrink-0" />
             <div className="flex gap-1">
-              {(['USD', 'EUR', 'GBP'] as const).map((curr) => (
+              {(['USD', 'EUR', 'GBP', 'INR'] as const).map((curr) => (
                 <button
                   key={curr}
                   onClick={() => setCurrency(curr)}
-                  className={`transition-colors px-2 py-1 text-[10px] min-h-[30px] flex items-center justify-center ${
+                  className={`transition-colors px-1.5 sm:px-2 py-1 text-[10px] min-h-[30px] flex items-center justify-center ${
                     currency === curr
                       ? 'text-[#c5a059] font-medium border-b border-[#c5a059]'
                       : 'text-[#858074] hover:text-[#e8dfcf]'

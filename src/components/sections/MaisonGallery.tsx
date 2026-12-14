@@ -4,6 +4,8 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { INSTAGRAM_POSTS } from '@/data/jewelleryData';
+import { useShop } from '@/context/ShopContext';
+import { openLeadWidget } from '@/utils/widgetTrigger';
 import SectionHeader from '../common/SectionHeader';
 import { Heart, ArrowUpRight } from 'lucide-react';
 
@@ -26,6 +28,8 @@ function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 export default function MaisonGallery() {
+  const { openVIPModal } = useShop();
+
   return (
     <section className="py-24 sm:py-32 bg-[#09090d] border-t border-[#c5a059]/15 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -90,15 +94,14 @@ export default function MaisonGallery() {
             <span className="text-[#6d6961]">• Digital Archive Showcase</span>
           </div>
 
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openLeadWidget(() => openVIPModal('Maison Gazette & Archive Inquiry'))}
             className="inline-flex items-center gap-1.5 text-[#c5a059] hover:text-[#f4e8cb] tracking-[0.2em] uppercase transition-colors"
           >
-            <span>Follow The Gazette</span>
+            <span>Inquire via Private Concierge</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          </button>
         </div>
       </div>
     </section>

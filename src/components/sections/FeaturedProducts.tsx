@@ -20,7 +20,7 @@ const FILTER_TABS = [
 
 export default function FeaturedProducts() {
   const [activeTab, setActiveTab] = useState('all');
-  const { openQuickView, addToCart, toggleWishlist, isWishlisted, currencySymbol } = useShop();
+  const { openQuickView, addToCart, toggleWishlist, isWishlisted, formatPrice } = useShop();
 
   const filteredProducts = useMemo(() => {
     if (activeTab === 'all') return PRODUCTS;
@@ -179,8 +179,7 @@ export default function FeaturedProducts() {
 
                     <div className="pt-3 border-t border-white/5 flex items-center justify-between">
                       <span className="font-serif text-base text-[#f4e8cb]">
-                        {currencySymbol}
-                        {product.price.toLocaleString()}
+                        {formatPrice(product.price)}
                       </span>
 
                       <button

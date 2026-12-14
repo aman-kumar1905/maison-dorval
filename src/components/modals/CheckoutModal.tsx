@@ -20,11 +20,11 @@ import {
 import LuxuryButton from '../common/LuxuryButton';
 
 const SALON_COLLECTION_POINTS = [
-  'Place Vendôme Salon — Paris (Demo Concept)',
-  'Madison Avenue Maison — New York (Demo Concept)',
-  'Mayfair Viewing Suite — London (Demo Concept)',
-  'Ginza Exclusive Salon — Tokyo (Demo Concept)',
-  'Fashion Avenue Suite — Dubai (Demo Concept)',
+  'Place Vendôme Salon — Paris',
+  'Madison Avenue Maison — New York',
+  'Mayfair Viewing Suite — London',
+  'Ginza Exclusive Salon — Tokyo',
+  'Fashion Avenue Suite — Dubai',
 ];
 
 export default function CheckoutModal() {
@@ -34,6 +34,7 @@ export default function CheckoutModal() {
     cart,
     cartTotal,
     currencySymbol,
+    formatPrice,
     placeOrder,
   } = useShop();
 
@@ -196,8 +197,7 @@ export default function CheckoutModal() {
                           {item.selectedMetal || item.product.metal} • {item.selectedSize}
                         </p>
                         <p className="text-xs font-serif text-[#f4e8cb] mt-1">
-                          Qty: {item.quantity} × {currencySymbol}
-                          {item.product.price.toLocaleString()}
+                          Qty: {item.quantity} × {formatPrice(item.product.price)}
                         </p>
                       </div>
                     </div>
@@ -209,8 +209,7 @@ export default function CheckoutModal() {
                     Total Suite Valuation
                   </span>
                   <span className="font-serif text-xl text-[#f4e8cb]">
-                    {currencySymbol}
-                    {cartTotal.toLocaleString()}
+                    {formatPrice(cartTotal)}
                   </span>
                 </div>
 
@@ -522,8 +521,7 @@ export default function CheckoutModal() {
                   <div className="flex justify-between pt-1 font-serif text-sm">
                     <span className="text-[#c5a059]">Total Valuation:</span>
                     <span className="text-[#f4e8cb] text-base">
-                      {currencySymbol}
-                      {cartTotal.toLocaleString()}
+                      {formatPrice(cartTotal)}
                     </span>
                   </div>
                 </div>

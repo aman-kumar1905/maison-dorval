@@ -15,7 +15,7 @@ export default function CartDrawer() {
     removeFromCart,
     updateQuantity,
     cartTotal,
-    currencySymbol,
+    formatPrice,
     openVIPModal,
     openCheckout,
   } = useShop();
@@ -146,8 +146,7 @@ export default function CartDrawer() {
                         </div>
 
                         <span className="font-serif text-sm text-[#faf7f2]">
-                          {currencySymbol}
-                          {(item.product.price * item.quantity).toLocaleString()}
+                          {formatPrice(item.product.price * item.quantity)}
                         </span>
                       </div>
                     </div>
@@ -191,8 +190,7 @@ export default function CartDrawer() {
                   <div className="flex justify-between text-xs font-sans text-[#a39f93]">
                     <span>Subtotal</span>
                     <span className="text-[#faf7f2]">
-                      {currencySymbol}
-                      {cartTotal.toLocaleString()}
+                      {formatPrice(cartTotal)}
                     </span>
                   </div>
                   <div className="flex justify-between text-xs font-sans text-[#a39f93]">
@@ -204,8 +202,7 @@ export default function CartDrawer() {
                   <div className="flex justify-between font-serif text-lg text-[#faf7f2] pt-2 border-t border-white/10">
                     <span>Total Estimate</span>
                     <span className="text-[#f4e8cb]">
-                      {currencySymbol}
-                      {cartTotal.toLocaleString()}
+                      {formatPrice(cartTotal)}
                     </span>
                   </div>
                 </div>

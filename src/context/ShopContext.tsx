@@ -4,6 +4,18 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, CartItem, MetalType, DemoAppointment, DemoOrder } from '@/types/jewellery';
 import { PRODUCTS } from '@/data/jewelleryData';
 
+export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'INR';
+
+const CURRENCY_CONFIG: Record<
+  CurrencyCode,
+  { symbol: string; rate: number; locale: string }
+> = {
+  USD: { symbol: '$', rate: 1, locale: 'en-US' },
+  EUR: { symbol: '€', rate: 0.92, locale: 'en-US' },
+  GBP: { symbol: '£', rate: 0.79, locale: 'en-GB' },
+  INR: { symbol: '₹', rate: 85, locale: 'en-IN' },
+};
+
 interface ShopContextType {
   cart: CartItem[];
   isCartOpen: boolean;
@@ -15,9 +27,10 @@ interface ShopContextType {
   clearCart: () => void;
   cartTotal: number;
   cartCount: number;
-  currency: 'USD' | 'EUR' | 'GBP';
-  setCurrency: (currency: 'USD' | 'EUR' | 'GBP') => void;
+  currency: CurrencyCode;
+  setCurrency: (currency: CurrencyCode) => void;
   currencySymbol: string;
+  formatPrice: (usdAmount: number) => string;
   quickViewProduct: Product | null;
   openQuickView: (product: Product) => void;
   closeQuickView: () => void;
@@ -49,7 +62,7 @@ const ShopContext = createContext<ShopContextType | undefined>(undefined);
 export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [currency, setCurrency] = useState<'USD' | 'EUR' | 'GBP'>('USD');
+  const [currency, setCurrency] = useState<CurrencyCode>('USD');
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [isVIPModalOpen, setIsVIPModalOpen] = useState(false);
   const [vipSubject, setVipSubject] = useState('Private Salon Appointment');
@@ -79,8 +92,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
           const parsedWishlist = JSON.parse(savedWishlist);
           if (Array.isArray(parsedWishlist)) setWishlist(parsedWishlist);
         }
-        if (savedCurrency && ['USD', 'EUR', 'GBP'].includes(savedCurrency)) {
-          setCurrency(savedCurrency as 'USD' | 'EUR' | 'GBP');
+        if (savedCurrency && ['USD', 'EUR', 'GBP', 'INR'].includes(savedCurrency)) {
+          setCurrency(savedCurrency as CurrencyCode);
         }
         if (savedAppointments) {
           const parsedAppts = JSON.parse(savedAppointments);
@@ -134,7 +147,12 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, [orders, isHydrated]);
 
-  const currencySymbol = currency === 'USD' ? '$' : currency === 'EUR' ? '€' : '£';
+  const { symbol: currencySymbol, rate, locale } = CURRENCY_CONFIG[currency];
+
+  const formatPrice = (usdAmount: number): string => {
+    const converted = Math.round(usdAmount * rate);
+    return `${currencySymbol}${converted.toLocaleString(locale)}`;
+  };
 
   const openCart = () => {
     setIsWishlistOpen(false);
@@ -281,6 +299,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         currency,
         setCurrency,
         currencySymbol,
+        formatPrice,
         quickViewProduct,
         openQuickView,
         closeQuickView,
