@@ -109,7 +109,7 @@ export default function VIPAppointmentModal() {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6">
+      <div className="fixed inset-0 z-50 overflow-y-auto flex items-start sm:items-center justify-center p-3 pb-24 sm:p-6">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -122,7 +122,7 @@ export default function VIPAppointmentModal() {
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="relative bg-[#09090d] border border-[#c5a059]/30 shadow-[0_30px_90px_rgba(0,0,0,0.95)] max-w-xl w-full z-10 p-5 sm:p-8 md:p-10 my-auto max-h-[92vh] overflow-y-auto"
+          className="relative bg-[#09090d] border border-[#c5a059]/30 shadow-[0_30px_90px_rgba(0,0,0,0.95)] max-w-xl w-full z-10 p-5 pb-6 sm:p-8 sm:pb-10 md:p-10 my-2 sm:my-auto max-h-[82vh] sm:max-h-[92vh] overflow-y-auto"
         >
           <button
             onClick={handleClose}
@@ -187,26 +187,26 @@ export default function VIPAppointmentModal() {
             </div>
           ) : (
             <>
-              <div className="text-center mb-8">
-                <span className="text-[10px] tracking-[0.26em] uppercase font-sans text-[#c5a059] flex items-center justify-center gap-1.5 font-medium">
-                  <Sparkles className="w-3 h-3" />
-                  Maison D’Orval Private Salon
+              <div className="text-center mb-4 sm:mb-8 pl-2 pr-12 sm:px-8">
+                <span className="text-[10px] tracking-[0.22em] sm:tracking-[0.26em] uppercase font-sans text-[#c5a059] flex items-center justify-center gap-1.5 font-medium">
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span>Maison D’Orval Private Salon</span>
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl text-[#faf7f2] mt-1">
                   Private Salon Viewing
                 </h3>
-                <p className="text-xs text-[#9a958b] font-sans mt-2 max-w-md mx-auto">
+                <p className="text-xs text-[#9a958b] font-sans mt-1.5 sm:mt-2 max-w-md mx-auto leading-relaxed">
                   Experience our rarest high-jewellery suites in the absolute privacy of our historical salons with a dedicated Master Gemologist.
                 </p>
                 {vipSubject && (
-                  <div className="mt-3 inline-block px-3 py-1 bg-white/[0.03] border border-white/10 text-[11px] text-[#e8dfcf] font-sans">
+                  <div className="mt-2.5 sm:mt-3 inline-block px-3 py-1 bg-white/[0.03] border border-white/10 text-[11px] text-[#e8dfcf] font-sans">
                     Inquiry: <span className="text-[#c5a059]">{vipSubject}</span>
                   </div>
                 )}
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
                     <label className="text-[10px] tracking-[0.18em] uppercase font-sans text-[#8e8a7f] block mb-1">
                       Full Name *
@@ -267,7 +267,7 @@ export default function VIPAppointmentModal() {
                   </select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div>
                     <label className="text-[10px] tracking-[0.18em] uppercase font-sans text-[#8e8a7f] block mb-1 flex items-center gap-1.5">
                       <Calendar className="w-3 h-3 text-[#c5a059]" />

@@ -21,33 +21,30 @@ export function openLeadWidget(fallback?: () => void): void {
 
     // 2. Locate open Shadow DOM host(s) mounted by widget.js
     const allElements = Array.from(document.body.querySelectorAll<HTMLElement>('*'));
-    const shadowHosts = allElements.filter((el) => el.shadowRoot !== null);
+    const shadowHosts = allElements.filter(
+      (el) => el.shadowRoot !== null && el.tagName !== 'NEXT-ROUTE-ANNOUNCER'
+    );
 
     for (const host of shadowHosts) {
       const root = host.shadowRoot;
       if (!root) continue;
 
       // Detect if the chat panel is already open so we never toggle it closed
-      const activeInput = root.querySelector<HTMLElement>(
-        'textarea, input[type="text"], [role="dialog"], [data-state="open"]'
+      const openDialog = root.querySelector<HTMLElement>(
+        '.aiw-window:not([hidden]), [role="dialog"]:not([hidden]), [data-state="open"]'
       );
-      if (activeInput) {
-        const style = window.getComputedStyle(activeInput);
-        const isVisible =
-          style.display !== 'none' &&
-          style.visibility !== 'hidden' &&
-          style.opacity !== '0' &&
-          activeInput.getBoundingClientRect().height > 0;
-        if (isVisible) {
-          return;
-        }
+      const expandedLauncher = root.querySelector<HTMLButtonElement>(
+        'button.aiw-launcher[aria-expanded="true"], button[aria-label="Open chat"][aria-expanded="true"]'
+      );
+
+      if (openDialog || expandedLauncher) {
+        return;
       }
 
-      // Find the launcher button inside the shadow root
-      const launcher =
-        root.querySelector<HTMLButtonElement>(
-          'button[aria-label*="chat" i], button[aria-label*="open" i], button[aria-label*="concierge" i], button[data-launcher], button'
-        );
+      // Explicitly target the launcher button (never match .aiw-icon-btn / "Close chat")
+      const launcher = root.querySelector<HTMLButtonElement>(
+        'button.aiw-launcher, button[aria-label="Open chat"], button[aria-expanded="false"], button[data-launcher]'
+      );
 
       if (launcher) {
         launcher.click();
@@ -57,7 +54,7 @@ export function openLeadWidget(fallback?: () => void): void {
 
     // 3. Light DOM fallback selector check
     const lightLauncher = document.querySelector<HTMLButtonElement>(
-      '[data-ai-lead-launcher], #ai-lead-widget-launcher'
+      'button.aiw-launcher, [data-ai-lead-launcher], #ai-lead-widget-launcher'
     );
     if (lightLauncher) {
       lightLauncher.click();

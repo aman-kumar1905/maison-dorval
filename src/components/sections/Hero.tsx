@@ -13,7 +13,6 @@ export default function Hero() {
   const { openVIPModal } = useShop();
   const heroRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // GSAP cinematic hero reveal animation
@@ -22,12 +21,6 @@ export default function Hero() {
         headlineRef.current,
         { opacity: 0, y: 40, filter: 'blur(8px)' },
         { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out', delay: 0.3 }
-      );
-
-      gsap.fromTo(
-        badgeRef.current,
-        { opacity: 0, scale: 0.9 },
-        { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out', delay: 0.8 }
       );
     }, heroRef);
 
@@ -53,24 +46,12 @@ export default function Hero() {
           priority
           quality={95}
           sizes="100vw"
-          className="object-cover object-center brightness-[0.52] contrast-[1.08]"
+          className="object-cover object-center brightness-[0.72] contrast-[1.06]"
         />
-        {/* Luxury Velvet Vignette & Radial Lighting Overlays */}
-        <div className="absolute inset-0 bg-hero-vignette" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908] via-[#0a0908]/35 to-black/65" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_24%,#0a0908_92%)]" />
+        {/* Softer Peripheral Velvet Vignette so 18K gold and diamonds glow clearly */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908]/95 via-transparent to-black/50" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_36%,#0a0908_96%)]" />
       </motion.div>
-
-      {/* Floating Maison Seal */}
-      <div
-        ref={badgeRef}
-        className="absolute top-8 right-6 sm:right-12 z-10 hidden md:flex items-center gap-3 px-4 py-2 bg-black/40 backdrop-blur-md border border-[#c5a059]/25 rounded-none"
-      >
-        <Sparkles className="w-3.5 h-3.5 text-[#c5a059]" />
-        <span className="text-[10px] tracking-[0.24em] uppercase font-sans text-[#e5c378]">
-          Atelier Place Vendôme • Paris 1894
-        </span>
-      </div>
 
       {/* Center Cinematic Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center">
@@ -114,14 +95,14 @@ export default function Hero() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 w-full sm:w-auto"
+          className="mt-9 sm:mt-12 flex flex-col sm:flex-row items-center gap-3.5 sm:gap-6 w-full sm:w-auto"
         >
           <LuxuryButton
             variant="solid"
             size="lg"
             onClick={() => openLeadWidget(() => openVIPModal('Private AI Concierge'))}
-            className="w-full sm:w-auto min-w-[240px]"
-            icon={<MessageSquare className="w-3.5 h-3.5" />}
+            className="w-full sm:w-auto sm:min-w-[240px] !px-4 sm:!px-8 !text-[10.5px] sm:!text-xs !tracking-[0.16em] sm:!tracking-[0.22em] whitespace-nowrap"
+            icon={<MessageSquare className="w-3.5 h-3.5 shrink-0" />}
           >
             Consult Private AI Concierge
           </LuxuryButton>
@@ -130,8 +111,8 @@ export default function Hero() {
             href="#categories"
             variant="primary"
             size="lg"
-            className="w-full sm:w-auto min-w-[220px]"
-            icon={<ArrowRight className="w-3.5 h-3.5" />}
+            className="w-full sm:w-auto sm:min-w-[210px] !px-4 sm:!px-8 !text-[10.5px] sm:!text-xs !tracking-[0.16em] sm:!tracking-[0.22em] whitespace-nowrap"
+            icon={<ArrowRight className="w-3.5 h-3.5 shrink-0" />}
           >
             Enter the Salon
           </LuxuryButton>

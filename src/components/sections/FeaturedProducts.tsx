@@ -18,6 +18,16 @@ const FILTER_TABS = [
   { id: 'gemstone', label: 'Rare Gemstones' },
 ];
 
+function formatCardCarat(carat?: string): string | undefined {
+  if (!carat) return undefined;
+  return carat
+    .replace(/\s*\/\s*/g, ' · ')
+    .replace(/\bct\s+diamonds?\b/gi, 'Dia')
+    .replace(/\bdiamonds?\b/gi, 'Dia')
+    .replace(/\btotal\b/gi, '')
+    .trim();
+}
+
 export default function FeaturedProducts() {
   const [activeTab, setActiveTab] = useState('all');
   const { openQuickView, openVIPModal, toggleWishlist, isWishlisted, formatPrice } = useShop();
@@ -162,11 +172,11 @@ export default function FeaturedProducts() {
                   {/* Card Details */}
                   <div className="p-5 flex flex-col justify-between flex-1 space-y-3">
                     <div>
-                      <div className="flex items-center justify-between gap-3 text-[10px] font-sans tracking-[0.16em] text-[#a39f93] uppercase">
+                      <div className="flex items-center justify-between gap-2 text-[9.5px] font-sans tracking-[0.07em] text-[#a39f93] uppercase">
                         <span className="shrink-0 whitespace-nowrap">{product.metal}</span>
                         {product.caratWeight && (
-                          <span className="text-[#c5a059] text-right truncate min-w-0">
-                            {product.caratWeight}
+                          <span className="text-[#c5a059] text-right whitespace-nowrap truncate min-w-0">
+                            {formatCardCarat(product.caratWeight)}
                           </span>
                         )}
                       </div>

@@ -6,10 +6,22 @@ import { useShop } from '@/context/ShopContext';
 import { Sparkles, Globe, ChevronRight } from 'lucide-react';
 
 const ANNOUNCEMENTS = [
-  'Complimentary White-Glove Armoured Delivery & Insurance Worldwide',
-  'Private Salon Viewings: Place Vendôme, Paris & Madison Avenue, New York',
-  'Complimentary Bespoke Hand-Engraving on All Solitaire Creations',
-  'Traceable Provenance Protocol • 100% Conflict-Free Diamonds',
+  {
+    desktop: 'Complimentary White-Glove Armoured Delivery & Insurance Worldwide',
+    mobile: 'Armoured Delivery',
+  },
+  {
+    desktop: 'Private Salon Viewings: Place Vendôme, Paris & Madison Avenue, New York',
+    mobile: 'Place Vendôme Salon',
+  },
+  {
+    desktop: 'Complimentary Bespoke Hand-Engraving on All Solitaire Creations',
+    mobile: 'Bespoke Engraving',
+  },
+  {
+    desktop: 'Traceable Provenance Protocol • 100% Conflict-Free Diamonds',
+    mobile: 'Conflict-Free Gems',
+  },
 ];
 
 export default function AnnouncementBar() {
@@ -41,10 +53,11 @@ export default function AnnouncementBar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="flex items-center gap-2 text-center text-[#e8dfcf] font-light text-[10px] sm:text-[10.5px] truncate"
+              className="flex items-center gap-2 text-center text-[#e8dfcf] font-light text-[9.5px] sm:text-[10.5px] tracking-[0.12em] sm:tracking-[0.16em] min-w-0"
             >
               <Sparkles className="w-3 h-3 text-[#c5a059] hidden sm:inline shrink-0" />
-              <span className="truncate">{ANNOUNCEMENTS[index]}</span>
+              <span className="sm:hidden whitespace-nowrap">{ANNOUNCEMENTS[index].mobile}</span>
+              <span className="hidden sm:inline truncate">{ANNOUNCEMENTS[index].desktop}</span>
             </motion.div>
           </AnimatePresence>
         </div>

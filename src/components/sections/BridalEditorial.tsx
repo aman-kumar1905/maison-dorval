@@ -75,7 +75,7 @@ const DIAMOND_CUTS: DiamondCutOption[] = [
     facets: 58,
     character: 'Sculptural teardrop poise uniting round brilliance with a delicate marquise tip.',
     multiplier: 1.04,
-    icon: '💧',
+    icon: '◊',
   },
 ];
 

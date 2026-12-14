@@ -66,9 +66,10 @@ export default function JewelleryLoupe({
     const nextState = !isTouchLoupeOn;
     if (nextState && containerRef.current) {
       const rect = containerRef.current.getBoundingClientRect();
+      // Default focal point { x: 50%, y: 36% } so gemstones sit centered in the loupe on tap
       setCoords({
-        x: rect.width / 2,
-        y: rect.height / 2,
+        x: rect.width * 0.5,
+        y: rect.height * 0.36,
         width: rect.width,
         height: rect.height,
       });
@@ -109,7 +110,7 @@ export default function JewelleryLoupe({
       {/* Subtle velvet vignette */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/40 via-transparent to-black/20 pointer-events-none" />
 
-      {/* GPU-accelerated circular macro loupe lens */}
+      {/* GPU-accelerated circular macro loupe lens reusing the preloaded Next.js image */}
       {showLens && (
         <div
           aria-hidden="true"
@@ -127,20 +128,23 @@ export default function JewelleryLoupe({
               transformOrigin: '0 0',
               transform: `translate3d(${innerTranslateX}px, ${innerTranslateY}px, 0) scale(${zoom})`,
             }}
-            className="will-change-transform"
+            className="relative will-change-transform"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={src}
               alt=""
+              fill
+              priority
+              quality={quality}
+              sizes="(max-width: 1024px) 100vw, 60vw"
               draggable={false}
-              className="w-full h-full object-cover max-w-none"
+              className="object-cover"
             />
           </div>
 
           {/* Subtle brushed-gold reticle & magnification badge inside lens */}
           <div className="absolute inset-0 rounded-full border border-white/10 shadow-[inset_0_0_20px_rgba(0,0,0,0.45)] pointer-events-none" />
-          <span className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-black/75 border border-[#c5a059]/40 text-[8px] font-sans tracking-[0.2em] uppercase text-[#e5c378]">
+          <span className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-black/75 border border-[#c5a059]/40 text-[8px] font-sans tracking-[0.2em] uppercase text-[#e5c378] whitespace-nowrap">
             {zoom.toFixed(1)}× Macro
           </span>
         </div>
@@ -164,7 +168,7 @@ export default function JewelleryLoupe({
         {isTouchLoupeOn ? (
           <>
             <X className="w-3.5 h-3.5 text-[#c5a059]" />
-            <span>Exit Loupe • Tap Image to Pan</span>
+            <span>Exit Loupe • Tap to Pan</span>
           </>
         ) : (
           <>
