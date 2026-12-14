@@ -37,14 +37,14 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative w-full h-[92vh] min-h-[640px] max-h-[1050px] flex items-center justify-center overflow-hidden bg-[#070709] isolate"
+      className="relative z-0 w-full h-[92vh] min-h-[640px] max-h-[1050px] flex items-center justify-center overflow-hidden bg-[#0a0908] isolate"
     >
-      {/* Background Cinematic Imagery with Ken-Burns scale */}
+      {/* Background Cinematic Imagery strictly clipped inside Hero section */}
       <motion.div
         initial={{ scale: 1.06 }}
         animate={{ scale: 1 }}
         transition={{ duration: 2.8, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
       >
         <Image
           src="/images/studio/hero-solstice-gold.jpg"
@@ -57,8 +57,8 @@ export default function Hero() {
         />
         {/* Luxury Velvet Vignette & Radial Lighting Overlays */}
         <div className="absolute inset-0 bg-hero-vignette" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/35 to-black/65" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_24%,#070709_92%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908] via-[#0a0908]/35 to-black/65" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_24%,#0a0908_92%)]" />
       </motion.div>
 
       {/* Floating Maison Seal */}

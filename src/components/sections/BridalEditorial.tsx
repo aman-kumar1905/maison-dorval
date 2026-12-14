@@ -117,7 +117,7 @@ export default function BridalEditorial() {
   return (
     <section
       id="bridal"
-      className="relative py-24 sm:py-32 bg-[#060608] overflow-hidden border-t border-[#c5a059]/20"
+      className="relative z-10 py-24 sm:py-32 bg-[#0a0908] overflow-hidden border-t border-[#c5a059]/20"
     >
       {/* Background Ambience */}
       <div className="absolute inset-0 bg-radial-luxury opacity-40 pointer-events-none" />

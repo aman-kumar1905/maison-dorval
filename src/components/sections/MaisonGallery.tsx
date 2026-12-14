@@ -31,7 +31,7 @@ export default function MaisonGallery() {
   const { openVIPModal } = useShop();
 
   return (
-    <section className="py-24 sm:py-32 bg-[#09090d] border-t border-[#c5a059]/15 relative">
+    <section className="py-24 sm:py-32 bg-[#0f0d0c] border-t border-[#c5a059]/15 relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Private Salons & Gazette"

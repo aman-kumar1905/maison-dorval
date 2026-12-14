@@ -68,7 +68,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#050507] border-t border-[#c5a059]/20 text-[#bfb8ab] font-sans">
+    <footer className="relative z-10 bg-[#070606] border-t border-[#c5a059]/20 text-[#bfb8ab] font-sans">
       {/* Top Gazette Inscription Banner */}
       <div className="border-b border-white/10 py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center space-y-4">

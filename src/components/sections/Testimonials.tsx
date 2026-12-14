@@ -20,7 +20,7 @@ export default function Testimonials() {
   const activeTestimonial = TESTIMONIALS[currentIndex];
 
   return (
-    <section className="py-24 sm:py-32 bg-[#070709] relative overflow-hidden">
+    <section className="py-24 sm:py-32 bg-[#0a0908] relative z-10 overflow-hidden">
       {/* Background Subtle Luxury Glow */}
       <div className="absolute inset-0 bg-radial-luxury opacity-30 pointer-events-none" />
 

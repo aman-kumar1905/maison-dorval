@@ -6,7 +6,7 @@ export const CATEGORIES: CategoryItem[] = [
     title: 'Haute Or',
     frenchTitle: 'Or Jaune & Rose 18K',
     shortDesc: 'Sculpted in luminous 18-karat recycled gold, mirroring the warm sunlight of the Mediterranean.',
-    image: '/images/studio/hero-solstice-gold.jpg',
+    image: '/images/products/sculptural-gold-cuff.jpg',
     itemCount: 28,
     highlightPiece: "Collier Solstice d'Or",
   },
@@ -312,7 +312,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: 'ig-4',
-    image: '/images/studio/hero-solstice-gold.jpg',
+    image: '/images/products/sculptural-gold-cuff.jpg',
     caption: 'Liquid gold and articulated diamonds. Each link individually balanced for weightless comfort.',
     likes: '5,310',
     productTag: "Collier Cascade d'Or",

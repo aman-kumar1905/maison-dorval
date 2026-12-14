@@ -56,7 +56,7 @@ export default function CraftsmanshipStory() {
   const [selectedMilestone, setSelectedMilestone] = useState(0);
 
   return (
-    <section id="craftsmanship" className="py-24 sm:py-32 bg-[#08080b] relative border-b border-[#c5a059]/15">
+    <section id="craftsmanship" className="py-24 sm:py-32 bg-[#0f0d0c] relative z-10 overflow-hidden border-b border-[#c5a059]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="130 Years of Savoir-Faire"

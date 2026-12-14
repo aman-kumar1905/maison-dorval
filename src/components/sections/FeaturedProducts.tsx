@@ -28,7 +28,7 @@ export default function FeaturedProducts() {
   }, [activeTab]);
 
   return (
-    <section id="featured" className="py-24 sm:py-32 bg-[#070709] relative">
+    <section id="featured" className="py-24 sm:py-32 bg-[#0f0d0c] relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="High Jewelry Creations"
@@ -162,10 +162,12 @@ export default function FeaturedProducts() {
                   {/* Card Details */}
                   <div className="p-5 flex flex-col justify-between flex-1 space-y-3">
                     <div>
-                      <div className="flex items-center justify-between text-[10px] font-sans tracking-[0.2em] text-[#a39f93] uppercase">
-                        <span>{product.metal}</span>
+                      <div className="flex items-center justify-between gap-3 text-[10px] font-sans tracking-[0.16em] text-[#a39f93] uppercase">
+                        <span className="shrink-0 whitespace-nowrap">{product.metal}</span>
                         {product.caratWeight && (
-                          <span className="text-[#c5a059]">{product.caratWeight}</span>
+                          <span className="text-[#c5a059] text-right truncate min-w-0">
+                            {product.caratWeight}
+                          </span>
                         )}
                       </div>
 

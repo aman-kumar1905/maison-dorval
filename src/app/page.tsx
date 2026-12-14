@@ -11,7 +11,7 @@ import Footer from '@/components/layout/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#070709] text-[#faf7f2] flex flex-col">
+    <main className="relative min-h-screen bg-[#0a0908] text-[#faf7f2] flex flex-col overflow-x-clip">
       {/* Top Bar & Private Showroom Navigation */}
       <AnnouncementBar />
       <Navbar />

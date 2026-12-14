@@ -12,7 +12,7 @@ export default function CategoryShowcase() {
   const [featuredCategory, ...otherCategories] = CATEGORIES;
 
   return (
-    <section id="categories" className="py-24 sm:py-32 bg-[#070709] relative">
+    <section id="categories" className="py-24 sm:py-32 bg-[#0a0908] relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="The Maison Universes"

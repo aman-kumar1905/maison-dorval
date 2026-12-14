@@ -112,11 +112,11 @@ export default function Navbar() {
             : 'bg-transparent border-b border-white/[0.07] py-5'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-2.5 min-[360px]:px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="max-w-[1440px] mx-auto px-3 min-[360px]:px-4 sm:px-6 lg:px-8 xl:px-10">
           {/* Responsive 3-column layout: mobile grid [auto_1fr_auto] & desktop grid [1fr_auto_1fr] */}
-          <div className="grid grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-2 lg:gap-4 w-full">
+          <div className="grid grid-cols-[auto_1fr_auto] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4 lg:gap-6 xl:gap-8 w-full">
             {/* Left Column: Mobile Menu Toggle & Primary Category Navigation */}
-            <div className="flex items-center justify-start gap-4 xl:gap-7 min-w-0">
+            <div className="flex items-center justify-start gap-3 xl:gap-6 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="lg:hidden text-[#faf7f2] w-11 h-11 min-w-[44px] min-h-[44px] -ml-1 sm:-ml-2 hover:text-[#c5a059] transition-colors flex items-center justify-center shrink-0"
@@ -125,7 +125,7 @@ export default function Navbar() {
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
 
-              <nav className="hidden lg:flex items-center gap-4 xl:gap-7">
+              <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
                 {LEFT_NAV_LINKS.map((link) => (
                   <div
                     key={link.label}
@@ -134,7 +134,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className="text-[11px] xl:text-[11.5px] font-sans tracking-[0.16em] xl:tracking-[0.2em] text-[#d6d0c4] hover:text-[#f4e8cb] uppercase transition-colors flex items-center gap-1 whitespace-nowrap"
+                      className="text-[10.5px] xl:text-[11px] font-sans tracking-[0.14em] xl:tracking-[0.18em] text-[#d6d0c4] hover:text-[#f4e8cb] uppercase transition-colors flex items-center gap-1 whitespace-nowrap"
                     >
                       <span>{link.label}</span>
                       {link.hasMenu && (
@@ -148,20 +148,20 @@ export default function Navbar() {
             </div>
 
             {/* Center Column: Fluidly Responsive & Centered Brand Logotype */}
-            <div className="flex flex-col items-center justify-center text-center min-w-0 px-1 sm:px-2 lg:px-6">
+            <div className="flex flex-col items-center justify-center text-center min-w-0 px-2 sm:px-3 lg:px-4 xl:px-6 shrink-0">
               <Link href="/" className="group inline-flex flex-col items-center justify-center max-w-full">
-                <span className="font-display text-[12.5px] min-[360px]:text-[14px] min-[390px]:text-[15.5px] sm:text-lg lg:text-[1.45rem] xl:text-[1.7rem] tracking-[0.11em] min-[360px]:tracking-[0.15em] min-[390px]:tracking-[0.19em] sm:tracking-[0.22em] xl:tracking-[0.28em] text-[#faf7f2] uppercase group-hover:text-gold-gradient transition-all duration-300 font-light truncate max-w-full">
+                <span className="font-display text-[13px] min-[360px]:text-[14px] min-[390px]:text-[15.5px] sm:text-lg lg:text-[1.2rem] xl:text-[1.35rem] 2xl:text-[1.55rem] tracking-[0.11em] min-[360px]:tracking-[0.15em] sm:tracking-[0.2em] lg:tracking-[0.16em] xl:tracking-[0.2em] 2xl:tracking-[0.24em] text-[#faf7f2] uppercase group-hover:text-gold-gradient transition-all duration-300 font-light whitespace-nowrap">
                   Maison D’Orval
                 </span>
-                <span className="text-[6.5px] min-[360px]:text-[7px] sm:text-[7.5px] xl:text-[8.5px] tracking-[0.16em] min-[360px]:tracking-[0.22em] sm:tracking-[0.3em] xl:tracking-[0.38em] text-[#c5a059] uppercase font-sans mt-0.5 group-hover:text-[#f4e8cb] transition-colors truncate max-w-full">
+                <span className="text-[6.5px] min-[360px]:text-[7px] sm:text-[7.5px] xl:text-[8px] tracking-[0.16em] min-[360px]:tracking-[0.22em] sm:tracking-[0.28em] xl:tracking-[0.34em] text-[#c5a059] uppercase font-sans mt-0.5 group-hover:text-[#f4e8cb] transition-colors whitespace-nowrap">
                   Haute Joaillerie • Paris
                 </span>
               </Link>
             </div>
 
             {/* Right Column: Remaining Nav Links & Interactive Action Icons */}
-            <div className="flex items-center justify-end gap-1.5 sm:gap-3 xl:gap-5 min-w-0 justify-self-end">
-              <nav className="hidden lg:flex items-center gap-4 xl:gap-7">
+            <div className="flex items-center justify-end gap-1.5 sm:gap-2.5 lg:gap-3 xl:gap-4 min-w-0">
+              <nav className="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0">
                 {RIGHT_NAV_LINKS.map((link) => (
                   <div
                     key={link.label}
@@ -170,7 +170,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className="text-[11px] xl:text-[11.5px] font-sans tracking-[0.16em] xl:tracking-[0.2em] text-[#d6d0c4] hover:text-[#f4e8cb] uppercase transition-colors flex items-center gap-1 whitespace-nowrap"
+                      className="text-[10.5px] xl:text-[11px] font-sans tracking-[0.14em] xl:tracking-[0.18em] text-[#d6d0c4] hover:text-[#f4e8cb] uppercase transition-colors flex items-center gap-1 whitespace-nowrap"
                     >
                       <span>{link.label}</span>
                       {link.hasMenu && (
@@ -185,31 +185,31 @@ export default function Navbar() {
               {/* Primary Showroom CTA: Private Salon */}
               <button
                 onClick={() => openVIPModal('Private Salon Viewing')}
-                className="hidden lg:inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-[#f4e8cb] hover:text-[#070709] hover:bg-[#c5a059] border border-[#c5a059]/50 hover:border-[#c5a059] px-3.5 py-2 rounded-none transition-all duration-300 uppercase font-sans whitespace-nowrap shrink-0"
+                className="hidden xl:inline-flex items-center gap-1.5 text-[9.5px] tracking-[0.16em] text-[#f4e8cb] hover:text-[#070709] hover:bg-[#c5a059] border border-[#c5a059]/50 hover:border-[#c5a059] px-3 py-1.5 rounded-none transition-all duration-300 uppercase font-sans whitespace-nowrap shrink-0"
               >
-                <Sparkles className="w-2.5 h-2.5 text-[#c5a059] group-hover:text-[#070709]" />
+                <Sparkles className="w-2.5 h-2.5 text-[#c5a059]" />
                 <span>Private Salon</span>
               </button>
 
-              <div className="flex items-center gap-0.5 min-[360px]:gap-1 sm:gap-1.5 shrink-0">
-                {/* Search button with min 44x44px touch target */}
+              <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+                {/* Search button with min 44x44px touch target on mobile */}
                 <button
                   onClick={openSearch}
                   aria-label="Search creations"
-                  className="text-[#d6d0c4] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
+                  className="text-[#d6d0c4] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] lg:w-9 lg:h-9 lg:min-w-[36px] lg:min-h-[36px] flex items-center justify-center shrink-0"
                 >
                   <Search className="w-4 h-4 sm:w-[17px] sm:h-[17px]" />
                 </button>
 
-                {/* Wishlist button with min 44x44px touch target */}
+                {/* Wishlist button with min 44x44px touch target on mobile */}
                 <button
                   onClick={openWishlist}
                   aria-label="Saved Portfolio"
-                  className="relative text-[#d6d0c4] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
+                  className="relative text-[#d6d0c4] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] lg:w-9 lg:h-9 lg:min-w-[36px] lg:min-h-[36px] flex items-center justify-center shrink-0"
                 >
                   <Heart className="w-4 h-4 sm:w-[17px] sm:h-[17px]" />
                   {wishlist.length > 0 && (
-                    <span className="absolute top-1.5 right-1.5 bg-[#c5a059] text-[#070709] text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center font-sans">
+                    <span className="absolute top-1.5 right-1.5 lg:top-1 lg:right-1 bg-[#c5a059] text-[#070709] text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center font-sans">
                       {wishlist.length}
                     </span>
                   )}
@@ -219,7 +219,7 @@ export default function Navbar() {
                 <button
                   onClick={openCart}
                   aria-label="View Private Vault Bag"
-                  className="relative text-[#9a958b] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
+                  className="relative text-[#9a958b] hover:text-[#c5a059] transition-colors w-11 h-11 min-w-[44px] min-h-[44px] lg:w-9 lg:h-9 lg:min-w-[36px] lg:min-h-[36px] flex items-center justify-center shrink-0"
                 >
                   <div className="relative">
                     <ShoppingBag className="w-4 h-4" />
